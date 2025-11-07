@@ -15,6 +15,17 @@ public class BoundTickingBlockEntityGetPosTracerMixin {
             at = @At("RETURN")
     )
     private void onGetPosCalled(CallbackInfoReturnable<BlockPos> cir) {
+
+        StackTraceElement[] relatedStacks = Thread.currentThread().getStackTrace();
+
+        if (relatedStacks.length != 0) {
+            for (int i = 0; i < relatedStacks.length; i++) {
+                System.out.println(relatedStacks[i]);
+            }
+            System.out.println("========================================================");
+        }
+
+
         BlockPos pos = cir.getReturnValue();
         if (pos != null) {
             ReportGenerator.recordCall(pos);
